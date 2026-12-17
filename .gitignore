@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+Rejected/
+*.mp4
+*.m4v
+*.mov
+*.webm
+*.ogv
+*.lnk
+
