@@ -18,7 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import quote, unquote, urlsplit
 
 FORMATS = {".mp4", ".m4v", ".webm", ".mov", ".ogv"}
-APP = Path(__file__).resolve().parent
+APP = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 APP_NAME = "Clip Viewer"
 LOG = logging.getLogger("clip_viewer")
 
@@ -285,7 +285,10 @@ def run_folder_picker(initial_dir=None):
 
 
 def pick_folder(initial_dir=None):
-    cmd = [sys.executable, "-B", str(Path(__file__).resolve()), "--pick-folder"]
+    if getattr(sys, "frozen", False):
+        cmd = [sys.executable, "--pick-folder"]
+    else:
+        cmd = [sys.executable, "-B", str(Path(__file__).resolve()), "--pick-folder"]
     if initial_dir and Path(initial_dir).is_dir():
         cmd.append(str(initial_dir))
     kwargs = {"capture_output": True, "text": True}
@@ -357,11 +360,16 @@ class Handler(BaseHTTPRequestHandler):
                 return
             target, rejected = route
             lib = self.server.library
-            static = {"": ("index.html", "text/html"), "ui.js": ("ui.js", "text/javascript"),
-                      "ui.css": ("ui.css", "text/css")}
+            static = {
+                "": ("index.html", "text/html; charset=utf-8"),
+                "ui.js": ("ui.js", "text/javascript; charset=utf-8"),
+                "ui.css": ("ui.css", "text/css; charset=utf-8"),
+                "icon.png": ("assets/icon.png", "image/png"),
+                "favicon.ico": ("assets/icon.ico", "image/x-icon"),
+            }
             if target in static:
                 name, mime = static[target]
-                self.reply(200, mime + "; charset=utf-8", (APP / name).read_bytes())
+                self.reply(200, mime, (APP / name).read_bytes())
             elif target == "api/state":
                 self.json(lib.state(rejected))
             elif target == "api/ping":
@@ -501,7 +509,7 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        if os.name == "nt" and os.path.basename(sys.executable).lower() == "pythonw.exe":
+        if os.name == "nt" and (getattr(sys, "frozen", False) or os.path.basename(sys.executable).lower() == "pythonw.exe"):
             ctypes.windll.user32.MessageBoxW(None, str(exc), APP_NAME, 0x10)
         else:
             raise

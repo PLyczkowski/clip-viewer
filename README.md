@@ -36,6 +36,16 @@ Closing the last window stops its idle server after three minutes.
 Run the tests: `py -B -m unittest -v test_viewer`. Tests use temporary fixture
 files and do not touch your own clips or saved settings.
 
+## Building on Windows
+
+Build a standalone `ClipViewer.exe` bundle (with the embedded app icon) using PyInstaller:
+
+    py -m venv .venv
+    .venv\Scripts\pip install pyinstaller
+    .venv\Scripts\python build.py
+
+The executable is created at `dist\ClipViewer\ClipViewer.exe`.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

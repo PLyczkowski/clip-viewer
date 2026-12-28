@@ -84,6 +84,13 @@ class ViewerTest(unittest.TestCase):
             self.assertNotIn(b"Clip Reviewer", html)
             self.assertIn(b'id="folder-path"', html)
             self.assertIn(b'id="browse"', html)
+            self.assertIn(b'href="icon.png"', html)
+        with urlopen(self.server.url + "icon.png", timeout=3) as res:
+            self.assertEqual(res.status, 200)
+            self.assertTrue(res.read().startswith(b"\x89PNG\r\n\x1a\n"))
+        with urlopen(self.server.url + "favicon.ico", timeout=3) as res:
+            self.assertEqual(res.status, 200)
+            self.assertTrue(res.read().startswith(b"\x00\x00\x01\x00"))
         url = self.server.url + "media/A%20%F0%9F%8C%80.mp4"
         with urlopen(Request(url, headers={"Range": "bytes=2-5"}), timeout=3) as res:
             self.assertEqual(res.status, 206)

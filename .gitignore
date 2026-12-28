@@ -1,6 +1,9 @@
 __pycache__/
 *.py[cod]
 .venv/
+build/
+dist/
+*.spec
 Rejected/
 *.mp4
 *.m4v
@@ -8,4 +11,3 @@ Rejected/
 *.webm
 *.ogv
 *.lnk
-
