@@ -1,12 +1,79 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VFX Clip Reviewer</title><link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script></head>
-<body><header><div><h1>VFX Clip Reviewer</h1><p id="folder">Local library</p></div><div class="top-actions"><button id="refresh" title="Rescan this folder">Refresh</button><button id="undo" title="Undo the last move (Ctrl+Z)">Undo</button></div></header>
-<main><aside aria-label="Clip browser"><nav aria-label="Folders"><button id="queue" aria-pressed="true">Clips</button><button id="rejected" aria-pressed="false">Rejected</button></nav>
-<div class="filters"><input id="filter" type="search" placeholder="Find a clip" aria-label="Find a clip"><select id="sort" aria-label="Sort clips"><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="recent">Newest</option><option value="size">Largest</option></select></div>
-<p id="count"></p><ul id="clips" aria-label="Clips"></ul></aside>
-<section class="review" aria-label="Clip preview"><div class="details"><div><p id="position">PREVIEW</p><h2 id="title">Choose a clip</h2></div><span id="meta"></span></div>
-<div class="screen" id="screen"><video id="video" controls loop muted playsinline preload="auto" hidden></video><p id="empty">Loading clips…</p></div>
-<div class="actions"><button id="prev" title="Previous clip (↑)">↑ Previous</button><button id="next" title="Keep this clip and go next (↓)">↓ Next</button><button id="bin" class="danger" title="Move to Rejected and go next (Delete)">Bin &amp; next</button></div>
-<div class="options"><label><input id="loop" type="checkbox" checked> Loop</label><label><input id="mute" type="checkbox" checked> Mute</label><label>Speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="full">Fullscreen</button></div>
-<div id="status" role="status" aria-live="polite"></div><footer>↑ / ↓ Navigate · Space Play/pause · Delete Bin &amp; next · Ctrl+Z Undo · / Search</footer></section></main>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clip Viewer</title>
+  <link rel="stylesheet" href="ui.css">
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>Clip Viewer</h1>
+      <div class="top-actions">
+        <button id="refresh" title="Rescan this folder">Refresh</button>
+        <button id="undo" title="Undo the last move (Ctrl+Z)">Undo</button>
+      </div>
+    </div>
+    <form class="folder-bar" id="folder-form" autocomplete="off">
+      <label class="folder-label" for="folder-path">Folder</label>
+      <input id="folder-path" type="text" placeholder="Choose a folder…" aria-label="Chosen directory" spellcheck="false">
+      <button id="open-folder" type="submit" hidden title="Open entered folder path">Open</button>
+      <button id="browse" type="button" class="primary" title="Browse for a folder (Ctrl+O)">Browse…</button>
+    </form>
+  </header>
+  <main>
+    <aside aria-label="Clip browser">
+      <nav aria-label="Folders">
+        <button id="queue" aria-pressed="true">Clips</button>
+        <button id="rejected" aria-pressed="false">Rejected</button>
+      </nav>
+      <div class="filters">
+        <input id="filter" type="search" placeholder="Find a clip" aria-label="Find a clip">
+        <select id="sort" aria-label="Sort clips">
+          <option value="az">Name A–Z</option>
+          <option value="za">Name Z–A</option>
+          <option value="recent">Newest</option>
+          <option value="size">Largest</option>
+        </select>
+      </div>
+      <p id="count"></p>
+      <ul id="clips" aria-label="Clips"></ul>
+    </aside>
+    <section class="review" aria-label="Clip preview">
+      <div class="details">
+        <div>
+          <p id="position">PREVIEW</p>
+          <h2 id="title">Choose a clip</h2>
+        </div>
+        <span id="meta"></span>
+      </div>
+      <div class="screen" id="screen">
+        <video id="video" controls loop muted playsinline preload="auto" hidden></video>
+        <p id="empty">Loading clips…</p>
+      </div>
+      <div class="actions">
+        <button id="prev" title="Previous clip (↑)">↑ Previous</button>
+        <button id="next" title="Keep this clip and go next (↓)">↓ Next</button>
+        <button id="bin" class="danger" title="Move to Rejected and go next (Delete)">Bin &amp; next</button>
+      </div>
+      <div class="options">
+        <label><input id="loop" type="checkbox" checked> Loop</label>
+        <label><input id="mute" type="checkbox" checked> Mute</label>
+        <label>Speed
+          <select id="speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+        <button id="full">Fullscreen</button>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <footer>↑ / ↓ Navigate · Space Play/pause · Delete Bin &amp; next · Ctrl+Z Undo · Ctrl+O Folder · / Search</footer>
+    </section>
+  </main>
+</body>
+</html>
